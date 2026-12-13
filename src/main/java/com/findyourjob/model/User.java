@@ -1,0 +1,3 @@
+package com.findyourjob.model;
+import jakarta.persistence.*;
+@Entity @Table(name="users",uniqueConstraints=@UniqueConstraint(columnNames="email")) public class User { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; private String name; @Column(nullable=false,unique=true) private String email; @Column(nullable=false) private String password; @Column(nullable=false) private String role="USER"; public User(){} public User(String n,String e,String p,String r){name=n;email=e;password=p;role=r;} public Long getId(){return id;} public String getName(){return name;} public String getEmail(){return email;} public String getPassword(){return password;} public String getRole(){return role;} }
