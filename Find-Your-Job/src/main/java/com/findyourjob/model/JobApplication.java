@@ -1,3 +1,0 @@
-package com.findyourjob.model;
-import jakarta.persistence.*; import java.time.LocalDateTime;
-@Entity @Table(name="job_applications") public class JobApplication { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; private String applicantName,applicantEmail; private LocalDateTime appliedAt=LocalDateTime.now(); @ManyToOne(optional=false) @JoinColumn(name="job_id") private Job job; public JobApplication(){} public JobApplication(String n,String e,Job j){applicantName=n;applicantEmail=e;job=j;} public Long getId(){return id;} public String getApplicantName(){return applicantName;} public String getApplicantEmail(){return applicantEmail;} public LocalDateTime getAppliedAt(){return appliedAt;} public Job getJob(){return job;} }
